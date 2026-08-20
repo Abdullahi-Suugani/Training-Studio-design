@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Training Studio</title>
+
+    <!-- <style>
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .section-title span {
+            color: #ed563b;
+        }
+
+        .section-title p {
+            max-width: 650px;
+            margin: auto;
+            color: #777;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 28px;
+            background: #ed563b;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #f9735b;
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            z-index: 1000;
+
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        .navbar {
+            min-height: 75px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #ed563b;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ed563b;
+        }
+
+        .menu-btn {
+            display: none;
+
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 100vh;
+
+            position: relative;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            color: white;
+
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.65),
+                    rgba(0, 0, 0, 0.65)),
+                url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800") center/cover no-repeat;
+        }
+
+        .hero-content {
+            width: 90%;
+            max-width: 900px;
+            padding-top: 70px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(45px, 8vw, 85px);
+            line-height: 1;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .hero-content h1 span {
+            color: #ed563b;
+        }
+
+
+        /* =========================
+           PROGRAMS
+        ========================= */
+
+        .programs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .program-card {
+            border: 1px solid #eee;
+            padding: 35px 25px;
+            text-align: center;
+            background: white;
+            transition: 0.3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .program-icon {
+            width: 75px;
+            height: 75px;
+
+            margin: 0 auto 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #ed563b;
+            color: white;
+
+            font-size: 30px;
+        }
+
+        .program-card h3 {
+            margin-bottom: 15px;
+            font-size: 21px;
+        }
+
+        .program-card p {
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .program-card a {
+            color: #ed563b;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           CTA
+        ========================= */
+
+        .cta {
+            padding: 100px 0;
+
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.75),
+                    rgba(0, 0, 0, 0.75)),
+                url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1800") center/cover no-repeat;
+
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: clamp(35px, 6vw, 60px);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ddd;
+        }
+
+
+        /* =========================
+           CLASSES
+        ========================= */
+
+        .classes-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+        }
+
+        .class-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .class-btn {
+            border: none;
+            padding: 18px;
+
+            background: white;
+
+            text-align: left;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+
+            transition: 0.3s;
+        }
+
+        .class-btn:hover,
+        .class-btn.active {
+            background: #ed563b;
+            color: white;
+        }
+
+        .class-content {
+            display: none;
+        }
+
+        .class-content.active {
+            display: block;
+        }
+
+        .class-content img {
+            height: 350px;
+            object-fit: cover;
+            margin-bottom: 25px;
+        }
+
+        .class-content h3 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .class-content p {
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+
+        /* =========================
+           SCHEDULE
+        ========================= */
+
+        .schedule {
+            background: #111;
+            color: white;
+        }
+
+        .schedule .section-title h2 {
+            color: white;
+        }
+
+        .schedule-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+
+            margin-bottom: 35px;
+        }
+
+        .day-btn {
+            padding: 12px 22px;
+
+            background: transparent;
+            color: white;
+
+            border: 1px solid #555;
+
+            cursor: pointer;
+        }
+
+        .day-btn:hover,
+        .day-btn.active {
+            background: #ed563b;
+            border-color: #ed563b;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            padding: 18px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+
+        .schedule-table th {
+            background: #ed563b;
+        }
+
+        .schedule-table td {
+            color: #ccc;
+        }
+
+
+        /* =========================
+           TRAINERS
+        ========================= */
+
+        .trainers {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .trainer-card {
+            background: white;
+            border: 1px solid #eee;
+        }
+
+        .trainer-card img {
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .trainer-info {
+            padding: 25px;
+        }
+
+        .trainer-info span {
+            color: #ed563b;
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .trainer-info h3 {
+            margin: 8px 0;
+            font-size: 23px;
+        }
+
+        .trainer-info p {
+            color: #777;
+        }
+
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact {
+            background: #f6f6f6;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info h3 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-details div {
+            padding: 15px;
+            background: white;
+            border-left: 4px solid #ed563b;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+
+            padding: 14px;
+
+            border: 1px solid #ddd;
+            outline: none;
+
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #ed563b;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #111;
+            color: #aaa;
+            padding: 50px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+
+            padding-bottom: 35px;
+            border-bottom: 1px solid #333;
+        }
+
+        .footer-col h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-col p {
+            color: #888;
+        }
+
+        .footer-col ul {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-col a {
+            color: #888;
+            transition: 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #ed563b;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .programs {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .classes-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .trainers {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+
+                top: 75px;
+                left: 0;
+
+                width: 100%;
+
+                display: none;
+                flex-direction: column;
+
+                gap: 0;
+
+                background: #111;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 15px;
+            }
+
+            .programs {
+                grid-template-columns: 1fr;
+            }
+
+            .trainers {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .schedule-table {
+                font-size: 13px;
+            }
+
+            .schedule-table th,
+            .schedule-table td {
+                padding: 10px 5px;
+            }
+        }
+
+
+        @media (max-width: 500px) {
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+                letter-spacing: 2px;
+            }
+
+            .class-content img {
+                height: 250px;
+            }
+
+            .schedule {
+                overflow-x: auto;
+            }
+        }
+    </style> -->
+</head>
+
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header>
+
+        <div class="container navbar">
+
+            <a href="#home" class="logo">
+                TRAINING<span>STUDIO</span>
+            </a>
+
+            <button class="menu-btn" id="menuBtn">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li>
+                    <a href="#home" class="active">Home</a>
+                </li>
+
+                <li>
+                    <a href="#programs">Programs</a>
+                </li>
+
+                <li>
+                    <a href="#classes">Classes</a>
+                </li>
+
+                <li>
+                    <a href="#schedule">Schedule</a>
+                </li>
+
+                <li>
+                    <a href="#trainers">Trainers</a>
+                </li>
+
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p>Work harder, get stronger</p>
+
+            <h1>
+                Easy With Our
+                <span>Gym</span>
+            </h1>
+
+            <a href="#contact" class="btn">
+                Become a Member
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PROGRAMS
+    ========================== -->
+
+    <section class="section" id="programs">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>
+                    Choose <span>Program</span>
+                </h2>
+
+                <p>
+                    Choose a training program that matches your goals
+                    and start building a stronger, healthier body.
+                </p>
+
+            </div>
+
+
+            <div class="programs">
+
+                <div class="program-card">
+
+                    <div class="program-icon">
+                        🏃
+                    </div>
+
+                    <h3>Basic Fitness</h3>
+
+                    <p>
+                        Build a strong foundation with beginner-friendly
+                        fitness training and cardio exercises.
+                    </p>
+
+                    <a href="#contact">
+                        Discover More →
+                    </a>
+
+                </div>
+
+
+                <div class="program-card">
+
+                    <div class="program-icon">
+                        💪
+                    </div>
+
+                    <h3>Muscle Training</h3>
+
+                    <p>
+                        Improve strength and build muscle through
+                        structured resistance training.
+                    </p>
+
+                    <a href="#contact">
+                        Discover More →
+                    </a>
+
+                </div>
+
+
+                <div class="program-card">
+
+                    <div class="program-icon">
+                        🏋️
+                    </div>
+
+                    <h3>Body Building</h3>
+
+                    <p>
+                        Advanced workouts designed for serious
+                        bodybuilding and strength development.
+                    </p>
+
+                    <a href="#contact">
+                        Discover More →
+                    </a>
+
+                </div>
+
+
+                <div class="program-card">
+
+                    <div class="program-icon">
+                        🧘
+                    </div>
+
+                    <h3>Yoga Training</h3>
+
+                    <p>
+                        Improve flexibility, balance, breathing,
+                        and mental relaxation.
+                    </p>
+
+                    <a href="#contact">
+                        Discover More →
+                    </a>
+
+                </div>
+
+
+                <div class="program-card">
+
+                    <div class="program-icon">
+                        🔥
+                    </div>
+
+                    <h3>Advanced Training</h3>
+
+                    <p>
+                        Challenge yourself with high-intensity
+                        training and advanced fitness techniques.
+                    </p>
+
+                    <a href="#contact">
+                        Discover More →
+                    </a>
+
+                </div>
+
+
+                <div class="program-card">
+
+                    <div class="program-icon">
+                        ⚡
+                    </div>
+
+                    <h3>Power Training</h3>
+
+                    <p>
+                        Develop explosive strength and improve
+                        athletic performance.
+                    </p>
+
+                    <a href="#contact">
+                        Discover More →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CTA
+    ========================== -->
+
+    <section class="cta">
+
+        <div class="container">
+
+            <h2>
+                Don't Think, Begin Today!
+            </h2>
+
+            <p>
+                Stop waiting for the perfect moment. Start your fitness
+                journey today and work toward becoming stronger,
+                healthier, and more confident.
+            </p>
+
+            <a href="#contact" class="btn">
+                Become a Member
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CLASSES
+    ========================== -->
+
+    <section class="section" id="classes">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>
+                    Our <span>Classes</span>
+                </h2>
+
+                <p>
+                    Explore our training classes and find the workout
+                    that matches your fitness goals.
+                </p>
+
+            </div>
+
+
+            <div class="classes-layout">
+
+                <div class="class-menu">
+
+                    <button class="class-btn active" data-class="class1">
+                        Strength Training
+                    </button>
+
+                    <button class="class-btn" data-class="class2">
+                        Muscle Training
+                    </button>
+
+                    <button class="class-btn" data-class="class3">
+                        Cardio Training
+                    </button>
+
+                    <button class="class-btn" data-class="class4">
+                        Yoga Training
+                    </button>
+
+                </div>
+
+
+                <div>
+
+                    <div class="class-content active" id="class1">
+
+                        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=1000"
+                            alt="Strength training">
+
+                        <h3>
+                            Strength Training
+                        </h3>
+
+                        <p>
+                            Build strength and improve your overall
+                            fitness with structured resistance workouts.
+                            Our trainers help you learn proper techniques
+                            and gradually increase your performance.
+                        </p>
+
+                        <a href="#contact" class="btn">
+                            View Schedule
+                        </a>
+
+                    </div>
+
+
+                    <div class="class-content" id="class2">
+
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1000"
+                            alt="Muscle training">
+
+                        <h3>
+                            Muscle Training
+                        </h3>
+
+                        <p>
+                            Develop muscle mass with progressive workouts
+                            focused on compound movements and proper
+                            training techniques.
+                        </p>
+
+                        <a href="#contact" class="btn">
+                            View Schedule
+                        </a>
+
+                    </div>
+
+
+                    <div class="class-content" id="class3">
+
+                        <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=1000"
+                            alt="Cardio workout">
+
+                        <h3>
+                            Cardio Training
+                        </h3>
+
+                        <p>
+                            Improve endurance, cardiovascular health,
+                            and energy with dynamic cardio sessions.
+                        </p>
+
+                        <a href="#contact" class="btn">
+                            View Schedule
+                        </a>
+
+                    </div>
+
+
+                    <div class="class-content" id="class4">
+
+                        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=1000" alt="Yoga training">
+
+                        <h3>
+                            Yoga Training
+                        </h3>
+
+                        <p>
+                            Improve flexibility, balance, mobility,
+                            breathing, and relaxation through guided
+                            yoga sessions.
+                        </p>
+
+                        <a href="#contact" class="btn">
+                            View Schedule
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SCHEDULE
+    ========================== -->
+
+    <section class="section schedule" id="schedule">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>
+                    Classes <span>Schedule</span>
+                </h2>
+
+                <p>
+                    Check our weekly schedule and choose the classes
+                    that fit your routine.
+                </p>
+
+            </div>
+
+
+            <div class="schedule-tabs">
+
+                <button class="day-btn active">
+                    Monday
+                </button>
+
+                <button class="day-btn">
+                    Tuesday
+                </button>
+
+                <button class="day-btn">
+                    Wednesday
+                </button>
+
+                <button class="day-btn">
+                    Thursday
+                </button>
+
+                <button class="day-btn">
+                    Friday
+                </button>
+
+            </div>
+
+
+            <table class="schedule-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Class</th>
+                        <th>10:00 AM</th>
+                        <th>2:00 PM</th>
+                        <th>6:00 PM</th>
+                        <th>Trainer</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Fitness Class</td>
+                        <td>✓</td>
+                        <td>—</td>
+                        <td>✓</td>
+                        <td>Alex Johnson</td>
+                    </tr>
+
+                    <tr>
+                        <td>Muscle Training</td>
+                        <td>—</td>
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>Michael Brown</td>
+                    </tr>
+
+                    <tr>
+                        <td>Body Building</td>
+                        <td>✓</td>
+                        <td>—</td>
+                        <td>✓</td>
+                        <td>David Wilson</td>
+                    </tr>
+
+                    <tr>
+                        <td>Yoga Training</td>
+                        <td>—</td>
+                        <td>✓</td>
+                        <td>—</td>
+                        <td>Sarah Smith</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         TRAINERS
+    ========================== -->
+
+    <section class="section" id="trainers">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>
+                    Expert <span>Trainers</span>
+                </h2>
+
+                <p>
+                    Train with experienced professionals who can
+                    help you reach your fitness goals.
+                </p>
+
+            </div>
+
+
+            <div class="trainers">
+
+                <div class="trainer-card">
+
+                    <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=800" alt="Fitness trainer">
+
+                    <div class="trainer-info">
+
+                        <span>
+                            Strength Trainer
+                        </span>
+
+                        <h3>
+                            Alex Johnson
+                        </h3>
+
+                        <p>
+                            Specializes in strength development,
+                            fitness conditioning, and performance.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="trainer-card">
+
+                    <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800"
+                        alt="Female fitness trainer">
+
+                    <div class="trainer-info">
+
+                        <span>
+                            Yoga Trainer
+                        </span>
+
+                        <h3>
+                            Sarah Smith
+                        </h3>
+
+                        <p>
+                            Helps members improve flexibility,
+                            mobility, balance, and wellness.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="trainer-card">
+
+                    <img src="https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?w=800"
+                        alt="Personal fitness trainer">
+
+                    <div class="trainer-info">
+
+                        <span>
+                            Muscle Trainer
+                        </span>
+
+                        <h3>
+                            Michael Brown
+                        </h3>
+
+                        <p>
+                            Focuses on muscle development,
+                            resistance training, and nutrition.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT
+    ========================== -->
+
+    <section class="section contact" id="contact">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>
+                    Contact <span>Us</span>
+                </h2>
+
+                <p>
+                    Ready to start? Send us a message and our team
+                    will help you choose the right program.
+                </p>
+
+            </div>
+
+
+            <div class="contact-layout">
+
+                <div class="contact-info">
+
+                    <h3>
+                        Start Your Journey
+                    </h3>
+
+                    <p>
+                        Visit our gym or contact us to learn more
+                        about membership, classes, and personal
+                        training.
+                    </p>
+
+                    <div class="contact-details">
+
+                        <div>
+                            📍 Mogadishu, Somalia
+                        </div>
+
+                        <div>
+                            📞 +252 61 0000000
+                        </div>
+
+                        <div>
+                            ✉️ info@trainingstudio.com
+                        </div>
+
+                        <div>
+                            🕐 Monday - Saturday: 6:00 AM - 10:00 PM
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <form class="contact-form" id="contactForm">
+
+                    <div class="form-group">
+
+                        <input type="text" placeholder="Your Name *" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <input type="email" placeholder="Your Email *" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <input type="text" placeholder="Subject">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <textarea placeholder="Your Message" required></textarea>
+
+                    </div>
+
+
+                    <button type="submit" class="btn">
+                        Send Message
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-col">
+
+                    <h3>
+                        TRAINING STUDIO
+                    </h3>
+
+                    <p>
+                        Work harder, get stronger. Build your body,
+                        improve your health, and become the strongest
+                        version of yourself.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-col">
+
+                    <h3>
+                        Quick Links
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            <a href="#home">Home</a>
+                        </li>
+
+                        <li>
+                            <a href="#programs">Programs</a>
+                        </li>
+
+                        <li>
+                            <a href="#classes">Classes</a>
+                        </li>
+
+                        <li>
+                            <a href="#schedule">Schedule</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="footer-col">
+
+                    <h3>
+                        Contact
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            <a href="#contact">
+                                Mogadishu, Somalia
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="tel:+252610000000">
+                                +252 61 0000000
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="mailto:info@trainingstudio.com">
+                                Email Us
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="copyright">
+
+                © 2026 Training Studio. All Rights Reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        /* Mobile Navigation */
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function () {
+
+            navLinks.classList.toggle("active");
+
+        });
+
+
+        /* Close mobile menu after clicking */
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("active");
+
+            });
+
+        });
+
+
+        /* Class Tabs */
+
+        const classButtons =
+            document.querySelectorAll(".class-btn");
+
+        const classContents =
+            document.querySelectorAll(".class-content");
+
+
+        classButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                classButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                classContents.forEach(content => {
+                    content.classList.remove("active");
+                });
+
+
+                button.classList.add("active");
+
+
+                const classId =
+                    button.getAttribute("data-class");
+
+
+                document
+                    .getElementById(classId)
+                    .classList.add("active");
+
+            });
+
+        });
+
+
+        /* Schedule Day Buttons */
+
+        const dayButtons =
+            document.querySelectorAll(".day-btn");
+
+
+        dayButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                dayButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                button.classList.add("active");
+
+            });
+
+        });
+
+
+        /* Contact Form */
+
+        const contactForm =
+            document.getElementById("contactForm");
+
+
+        contactForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            alert(
+                "Thank you! Your message has been received."
+            );
+
+            contactForm.reset();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
